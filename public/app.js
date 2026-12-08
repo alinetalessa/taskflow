@@ -13,23 +13,39 @@ const closeDeleteModalButton = document.getElementById("close-delete-modal");
 
 let taskToDelete = null;
 
+let previousFocus = null;
+
 // Abrir a janela de confirmação
+
 function openDeleteModal(task) {
   taskToDelete = task;
+
+  // Guarda o elemento que abriu o modal
+  previousFocus = document.activeElement;
 
   document.getElementById("delete-modal-description").textContent =
     `Tem certeza de que deseja excluir "${task.title}"? Essa ação não poderá ser desfeita.`;
 
   deleteModal.hidden = false;
+
+  // Coloca o foco no botão Cancelar
+  cancelDeleteButton.focus();
 }
 
 // Fechar a janela
 function closeDeleteModal() {
   deleteModal.hidden = true;
   taskToDelete = null;
+
   confirmDeleteButton.disabled = false;
   confirmDeleteButton.textContent = "Excluir tarefa";
+
+  // Devolve o foco ao elemento que abriu o modal
+  if (previousFocus) {
+    previousFocus.focus();
+  }
 }
+
 
 // Cancelar exclusão
 cancelDeleteButton.addEventListener("click", closeDeleteModal);
@@ -42,9 +58,13 @@ deleteModal.addEventListener("click", event => {
   }
 });
 
+
 // Confirmar exclusão
 confirmDeleteButton.addEventListener("click", async () => {
-  if (!taskToDelete) return;
+  if (!taskToDelete || !taskToDelete.id) {
+    showToast("Nenhuma tarefa foi selecionada.", "error");
+    return;
+  }
 
   const taskId = taskToDelete.id;
 
@@ -52,7 +72,7 @@ confirmDeleteButton.addEventListener("click", async () => {
   confirmDeleteButton.textContent = "Excluindo...";
 
   try {
-    const response = await fetch(`${API_URL}/${taskId}`, {
+    const response = await fetch(`${API_URL}/${encodeURIComponent(taskId)}`, {
       method: "DELETE"
     });
 
@@ -69,11 +89,12 @@ confirmDeleteButton.addEventListener("click", async () => {
     showToast("Tarefa excluída com sucesso!", "success");
 
   } catch (error) {
-    closeDeleteModal();
-    showToast(error.message, "error");
+    confirmDeleteButton.disabled = false;
+    confirmDeleteButton.textContent = "Excluir tarefa";
+
+    showToast(error.message || "Não foi possível excluir a tarefa.", "error");
   }
 });
-
 
 // Sistema de notificações Toast
 function showToast(message, type = "success") {
@@ -260,6 +281,7 @@ function updateCategoryOptions() {
 }
 
 // 5. Exibir tarefas na tela
+
 function renderTasks(tasks) {
   const taskList = document.querySelector("#task-list");
 
@@ -281,13 +303,13 @@ function renderTasks(tasks) {
   document.querySelector("#overdue-tasks").textContent =
     overdueTasks.length;
 
+  taskList.replaceChildren();
+
   if (tasks.length === 0) {
     taskList.textContent =
       "Nenhuma tarefa encontrada com esses filtros.";
     return;
   }
-
-  taskList.replaceChildren();
 
   tasks.forEach(task => {
     const card = document.createElement("article");
@@ -312,9 +334,7 @@ function renderTasks(tasks) {
     };
 
     const status = document.createElement("span");
-
     status.className = `status-badge ${task.status ?? "pending"}`;
-
     status.textContent =
       statusLabels[task.status] ?? "Pendente";
 
@@ -322,64 +342,36 @@ function renderTasks(tasks) {
     actions.className = "task-actions";
 
     // Botão editar
-    const editButton = document.createElement("button");
-    editButton.textContent = "Editar";
-    editButton.className = "edit-button";
+   
+const editButton = document.createElement("button");
+editButton.textContent = "Editar";
+editButton.className = "edit-button";
 
-    editButton.addEventListener("click", () => {
-      document.querySelector("#edit-id").value = task.id;
-      document.querySelector("#edit-title").value = task.title;
-      document.querySelector("#edit-priority").value = task.priority;
-      document.querySelector("#edit-category").value = task.category;
-      document.querySelector("#edit-date").value = task.date;
+editButton.addEventListener("click", () => {
+  openEditModal(task);
+});
 
-      document.querySelector("#edit-status").value =
-        task.status ?? "pending";
-
-      document.querySelector("#edit-modal").hidden = false;
-    });
-
-    // Botão excluir
+    // Botão excluir: abre somente o modal
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Excluir";
     deleteButton.className = "delete-button";
 
-    deleteButton.addEventListener("click", async () => {
-      const confirmed = confirm(
-        `Deseja realmente excluir "${task.title}"?`
-      );
 
-      if (!confirmed) {
-        return;
-      }
-
-      try {
-        const response = await fetch(`${API_URL}/${task.id}`, {
-          method: "DELETE"
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.error || "Erro ao excluir tarefa.");
-        }
-
-        await loadTasks();
-
-        showToast("Tarefa excluída com sucesso!", "success");
-
-      } catch (error) {
-        showToast(error.message, "error");
-      }
+    deleteButton.addEventListener("click", () => {
+    openDeleteModal(task);
     });
 
+    // Adicionar os botões ao grupo de ações
     actions.append(editButton, deleteButton);
 
+    // Adicionar os elementos ao cartão
     card.append(title, category, priority, date, status, actions);
 
+    // Adicionar o cartão à lista
     taskList.appendChild(card);
-  });
-}
+
+    }); // Finaliza tasks.forEach
+    } // Finaliza renderTasks
 
 // 6. Renderizar o quadro Kanban
 function renderKanban(tasks) {
@@ -585,24 +577,52 @@ async function updateTaskStatus(task, newStatus) {
   }
 }
 
-// 9. Elementos do modal
+
+// 9. Elementos do modal de edição
 const editModal = document.querySelector("#edit-modal");
 const editForm = document.querySelector("#edit-form");
 
-// Fechar modal
-function closeEditModal() {
-  editModal.hidden = true;
+let previousEditFocus = null;
+
+// Abrir modal de edição
+function openEditModal(task) {
+  previousEditFocus = document.activeElement;
+
+  // Preencher os campos com os dados da tarefa
+  document.querySelector("#edit-id").value = task.id;
+  document.querySelector("#edit-title").value = task.title;
+  document.querySelector("#edit-priority").value = task.priority;
+  document.querySelector("#edit-category").value = task.category;
+  document.querySelector("#edit-date").value = task.date;
+  document.querySelector("#edit-status").value = task.status;
+
+  editModal.hidden = false;
+
+  // Direcionar o foco para o primeiro campo
+  document.querySelector("#edit-title").focus();
 }
 
+// Fechar modal de edição
+function closeEditModal() {
+  editModal.hidden = true;
+
+  if (previousEditFocus) {
+    previousEditFocus.focus();
+  }
+}
+
+// Botão fechar
 document.querySelector("#close-modal").addEventListener(
   "click",
   closeEditModal
 );
 
+// Botão cancelar
 document.querySelector("#cancel-edit").addEventListener(
   "click",
   closeEditModal
 );
+
 
 // 10. Salvar alterações da tarefa
 editForm.addEventListener("submit", async event => {
@@ -686,6 +706,54 @@ taskForm.addEventListener("submit", async event => {
     showToast(error.message, "error");
   }
 });
+
+
+
+document.addEventListener("keydown", (event) => {
+
+  // Identificar qual modal está aberto
+  const activeModal = !deleteModal.hidden
+    ? deleteModal
+    : !editModal.hidden
+      ? editModal
+      : null;
+
+  if (!activeModal) return;
+
+  // Fechar modal com ESC
+  if (event.key === "Escape") {
+    event.preventDefault();
+
+    if (activeModal === deleteModal) {
+      closeDeleteModal();
+    } else {
+      closeEditModal();
+    }
+
+    return;
+  }
+
+  // Controlar navegação com TAB
+  if (event.key === "Tab") {
+    const focusableElements = activeModal.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (!firstElement || !lastElement) return;
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  }
+});
+
 
 // 12. Carregar tarefas ao abrir a página
 loadTasks();

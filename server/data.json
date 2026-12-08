@@ -1,21 +1,5 @@
 [
   {
-    "id": "be657808-2293-4ec6-b54f-b4e33792380d",
-    "title": "Estudar JavaScript TEST",
-    "priority": 4,
-    "category": "Estudos TEST",
-    "date": "2026-12-20",
-    "status": "in_progress",
-    "createdAt": "2026-12-08T14:39:08.515Z"
-  },
-  {
-    "id": "116dca56-0cba-4489-a208-310cc3a5a11c",
-    "title": "Academia",
-    "priority": 2,
-    "category": "Academia",
-    "date": "2026-12-09"
-  },
-  {
     "id": "8d88e2bc-4032-4658-a8c9-269684ab93de",
     "title": "Igreja",
     "priority": 4,
@@ -38,13 +22,6 @@
     "category": "teste",
     "date": "2026-12-08",
     "status": "completed"
-  },
-  {
-    "id": "7095a138-b360-4792-ab64-855c172ca08f",
-    "title": "TESTE AMANHÃ",
-    "priority": 4,
-    "category": "TESTE",
-    "date": "2026-12-09"
   },
   {
     "id": "c8db9113-680b-4498-898d-e0268806bb9a",

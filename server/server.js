@@ -165,29 +165,45 @@ app.put("/records/:id", async (req, res) => {
 });
 
 // 10. DELETE - Excluir registro
+// 10. DELETE - Excluir registro
 app.delete("/records/:id", async (req, res) => {
-  const records = await readRecords();
+  try {
+    const { id } = req.params;
 
-  const index = records.findIndex(
-    record => record.id === req.params.id
-  );
+    if (!id || !id.trim()) {
+      return res.status(400).json({
+        error: "ID da tarefa não informado."
+      });
+    }
 
-  if (index === -1) {
-    return res.status(404).json({
-      error: "Registro não encontrado."
+    const records = await readRecords();
+
+    const index = records.findIndex(
+      record => record.id === id
+    );
+
+    if (index === -1) {
+      return res.status(404).json({
+        error: "Registro não encontrado."
+      });
+    }
+
+    const [deletedRecord] = records.splice(index, 1);
+
+    await writeRecords(records);
+
+    return res.status(200).json({
+      message: "Registro excluído com sucesso.",
+      deletedRecord
+    });
+
+  } catch (error) {
+    console.error("Erro ao excluir registro:", error);
+
+    return res.status(500).json({
+      error: "Não foi possível excluir a tarefa."
     });
   }
-
-  const deletedRecord = records[index];
-
-  records.splice(index, 1);
-
-  await writeRecords(records);
-
-  res.status(200).json({
-    message: "Registro excluído com sucesso.",
-    deletedRecord
-  });
 });
 
 // 11. Tratamento centralizado de erros

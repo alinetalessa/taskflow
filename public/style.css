@@ -1,5 +1,8 @@
 
-/* 1. Configurações gerais */
+/* =================================
+   1. CONFIGURAÇÕES GERAIS
+================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -12,15 +15,28 @@ body {
   color: #252a3a;
 }
 
-/* 2. Estrutura principal */
+/* =================================
+   2. ESTRUTURA PRINCIPAL
+================================= */
+
 .app-container {
   display: flex;
   min-height: 100vh;
 }
 
-/* 3. Menu lateral */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+}
+
+/* =================================
+   3. MENU LATERAL
+================================= */
+
 .sidebar {
   width: 250px;
+  flex-shrink: 0;
   background-color: #20243a;
   color: white;
   padding: 30px 20px;
@@ -42,7 +58,7 @@ body {
   text-decoration: none;
   padding: 13px;
   border-radius: 8px;
-  transition: 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .nav-link:hover,
@@ -51,13 +67,10 @@ body {
   color: white;
 }
 
-/* 4. Conteúdo principal */
-.main-content {
-  flex: 1;
-  padding: 40px;
-}
+/* =================================
+   4. CABEÇALHO
+================================= */
 
-/* 5. Cabeçalho */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -75,7 +88,10 @@ body {
   color: #777f91;
 }
 
-/* 6. Botão principal */
+/* =================================
+   5. BOTÕES
+================================= */
+
 button {
   border: none;
   background-color: #6658d3;
@@ -85,14 +101,40 @@ button {
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 0.2s;
 }
 
 button:hover {
   background-color: #5143b7;
 }
 
-/* 7. Cartões de resumo */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-button {
+  background-color: #e8e5ff;
+  color: #5143b7;
+}
+
+.edit-button:hover {
+  background-color: #d8d2ff;
+}
+
+.delete-button {
+  background-color: #fee2e2;
+  color: #b42318;
+}
+
+.delete-button:hover {
+  background-color: #fecaca;
+}
+
+/* =================================
+   6. CARTÕES DE RESUMO
+================================= */
+
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -118,107 +160,10 @@ button:hover {
   font-weight: bold;
 }
 
-/* 8. Lista de tarefas */
-.tasks-section h2 {
-  font-size: 21px;
-  margin-bottom: 20px;
-}
+/* =================================
+   7. FORMULÁRIO DE TAREFAS
+================================= */
 
-#task-list {
-  background-color: white;
-  padding: 25px;
-  border-radius: 12px;
-  min-height: 100px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-}
-
-/* 9. Responsividade */
-@media (max-width: 768px) {
-  .sidebar {
-    width: 180px;
-  }
-
-  .main-content {
-    padding: 22px;
-  }
-
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 520px) {
-  .app-container {
-    flex-direction: column;
-  }
-
-  .summary {
-  grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    width: 100%;
-    padding: 18px;
-  }
-
-  .logo {
-    margin-bottom: 18px;
-  }
-
-  .sidebar nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-  #task-form {
-    grid-template-columns: 1fr;
-    }
-
-    #task-form input,
-    #task-form select,
-    #task-form button {
-        width: 100%;
-    }
-
-    #edit-form {
-        grid-template-columns: 1fr;
-    }
-
-    #edit-form input,
-    #edit-form select,
-    #edit-form button {
-        width: 100%;
-    }
-
-  .summary {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* Cartões individuais de tarefas */
-.task-card {
-  padding: 20px;
-  border: 1px solid #eceef4;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  background-color: #ffffff;
-}
-
-.task-card h3 {
-  font-size: 17px;
-  margin-bottom: 12px;
-  color: #252a3a;
-}
-
-.task-card p {
-  color: #777f91;
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-
-/* Formulário de tarefas */
 .form-section {
   background-color: white;
   padding: 25px;
@@ -251,6 +196,7 @@ button:hover {
 
 .form-group input,
 .form-group select {
+  width: 100%;
   padding: 12px;
   border: 1px solid #dfe2eb;
   border-radius: 8px;
@@ -273,33 +219,42 @@ button:hover {
   font-size: 14px;
 }
 
-@media (max-width: 520px) {
-  #task-form {
-    grid-template-columns: 1fr;
-  }
-  .task-card {
-    padding: 14px;
-    }
+/* =================================
+   8. LISTA DE TAREFAS
+================================= */
 
-    .task-card h3 {
-        font-size: 16px;
-    }
-
-    .task-card p {
-        font-size: 13px;
-    }
-
-    .task-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .task-actions button {
-        width: 100%;
-    }
+.tasks-section h2 {
+  font-size: 21px;
+  margin-bottom: 20px;
 }
 
+#task-list {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  min-height: 100px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.task-card {
+  padding: 20px;
+  border: 1px solid #eceef4;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  background-color: #ffffff;
+}
+
+.task-card h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  color: #252a3a;
+}
+
+.task-card p {
+  color: #777f91;
+  font-size: 14px;
+  margin-top: 8px;
+}
 
 .task-actions {
   display: flex;
@@ -307,26 +262,10 @@ button:hover {
   margin-top: 18px;
 }
 
-.edit-button {
-  background-color: #e8e5ff;
-  color: #5143b7;
-}
+/* =================================
+   9. ETIQUETAS DE STATUS
+================================= */
 
-.edit-button:hover {
-  background-color: #d8d2ff;
-}
-
-.delete-button {
-  background-color: #fee2e2;
-  color: #b42318;
-}
-
-.delete-button:hover {
-  background-color: #fecaca;
-}
-
-
-/* Etiquetas de status */
 .status-badge {
   display: inline-block;
   width: fit-content;
@@ -337,26 +276,25 @@ button:hover {
   margin-top: 12px;
 }
 
-/* Status pendente */
 .status-badge.pending {
   background-color: #fff3cd;
   color: #856404;
 }
 
-/* Status em andamento */
 .status-badge.in_progress {
   background-color: #dbeafe;
   color: #1d4ed8;
 }
 
-/* Status concluído */
 .status-badge.completed {
   background-color: #dcfce7;
   color: #166534;
 }
 
+/* =================================
+   10. MODAL DE EDIÇÃO
+================================= */
 
-/* Janela modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -376,6 +314,8 @@ button:hover {
   background-color: white;
   width: 100%;
   max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
   padding: 28px;
   border-radius: 14px;
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
@@ -426,67 +366,51 @@ button:hover {
   background-color: #dfe2eb;
 }
 
-/* Área de pesquisa e filtros */
+/* =================================
+   11. FILTROS E PESQUISA
+================================= */
+
 .filters-container {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 15px;
-    margin: 20px 0 25px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  margin: 20px 0 25px;
 }
 
 .search-group,
 .filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .search-group label,
 .filter-group label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #343a59;
+  font-size: 13px;
+  font-weight: 600;
+  color: #343a59;
 }
 
 .filters-container input,
 .filters-container select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #dfe2eb;
-    border-radius: 8px;
-    background: white;
-    font-size: 14px;
-    outline: none;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dfe2eb;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  outline: none;
 }
 
 .filters-container input:focus,
 .filters-container select:focus {
-    border-color: #6957d5;
-    box-shadow: 0 0 0 3px rgba(105, 87, 213, 0.12);
+  border-color: #6957d5;
+  box-shadow: 0 0 0 3px rgba(105, 87, 213, 0.12);
 }
 
-@media (max-width: 700px) {
-    .filters-container {
-        grid-template-columns: 1fr;
-    }
-
-    .layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-height: auto;
-    }
-
-    .main-content {
-        width: 100%;
-    }
-}
-
-/* ==============================
-   QUADRO KANBAN
-============================== */
+/* =================================
+   12. QUADRO KANBAN
+================================= */
 
 #kanban-section {
   margin-bottom: 32px;
@@ -525,7 +449,7 @@ button:hover {
   min-height: 100px;
 }
 
-/* Cartões individuais do Kanban */
+/* Cartões Kanban */
 
 .kanban-card {
   background-color: #ffffff;
@@ -533,6 +457,17 @@ button:hover {
   border-radius: 10px;
   padding: 14px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+}
+
+.kanban-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
 }
 
 .kanban-card h4 {
@@ -549,34 +484,17 @@ button:hover {
   overflow-wrap: anywhere;
 }
 
-/* Responsividade */
-
-@media (max-width: 700px) {
-  .kanban-board {
-    grid-template-columns: 1fr;
-  }
-}
-/* MOVIMENTAÇÃO DO KANBAN */
-
-.kanban-card {
-  cursor: grab;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.kanban-card:active {
-  cursor: grabbing;
-}
+/* Área de destino durante Drag and Drop */
 
 .kanban-column.drag-over {
   border: 2px dashed #2563eb;
   background-color: #eaf1ff;
 }
 
-/* ==============================
-   IDENTIDADE VISUAL DAS PRIORIDADES
-============================== */
+/* =================================
+   13. PRIORIDADES DO KANBAN
+================================= */
 
-/* Etiqueta de prioridade */
 .priority-badge {
   display: inline-block;
   padding: 6px 10px;
@@ -586,7 +504,6 @@ button:hover {
   font-weight: bold;
 }
 
-/* Prioridade muito baixa */
 .kanban-card.priority-very-low {
   border-left: 5px solid #94a3b8;
 }
@@ -596,7 +513,6 @@ button:hover {
   color: #475569;
 }
 
-/* Prioridade baixa */
 .kanban-card.priority-low {
   border-left: 5px solid #22c55e;
 }
@@ -606,7 +522,6 @@ button:hover {
   color: #166534;
 }
 
-/* Prioridade média */
 .kanban-card.priority-medium {
   border-left: 5px solid #eab308;
 }
@@ -616,7 +531,6 @@ button:hover {
   color: #854d0e;
 }
 
-/* Prioridade alta */
 .kanban-card.priority-high {
   border-left: 5px solid #f97316;
 }
@@ -626,7 +540,6 @@ button:hover {
   color: #c2410c;
 }
 
-/* Prioridade muito alta */
 .kanban-card.priority-very-high {
   border-left: 5px solid #ef4444;
 }
@@ -636,9 +549,9 @@ button:hover {
   color: #b91c1c;
 }
 
-/* ==============================
-   TAREFAS ATRASADAS
-============================== */
+/* =================================
+   14. TAREFAS ATRASADAS
+================================= */
 
 .kanban-card.overdue-card {
   background-color: #fff7f7;
@@ -652,39 +565,18 @@ button:hover {
   font-weight: bold;
 }
 
-/* ==============================
-   EFEITO VISUAL DOS CARTÕES
-============================== */
-
-.kanban-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.kanban-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
-}
-
-/* Área de destino durante o Drag and Drop */
-.kanban-column.drag-over {
-  border: 2px dashed #2563eb;
-  background-color: #eaf1ff;
-}
-
-/* ==============================
-   SISTEMA DE NOTIFICAÇÕES TOAST
-============================== */
+/* =================================
+   15. NOTIFICAÇÕES TOAST
+================================= */
 
 .toast-container {
   position: fixed;
   top: 20px;
   right: 20px;
   z-index: 2000;
-
   display: flex;
   flex-direction: column;
   gap: 12px;
-
   width: min(360px, calc(100% - 40px));
 }
 
@@ -692,16 +584,12 @@ button:hover {
   display: flex;
   align-items: center;
   gap: 12px;
-
   padding: 16px 18px;
   border-radius: 10px;
-
   background-color: white;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
-
   font-size: 14px;
   font-weight: 600;
-
   animation: toastEnter 0.3s ease;
 }
 
@@ -752,17 +640,9 @@ button:hover {
   }
 }
 
-@media (max-width: 520px) {
-  .toast-container {
-    top: 12px;
-    right: 12px;
-    width: calc(100% - 24px);
-  }
-}
-
-/* ==============================
-   MODAL DE CONFIRMAÇÃO DE EXCLUSÃO
-============================== */
+/* =================================
+   16. MODAL DE EXCLUSÃO
+================================= */
 
 .delete-modal-content {
   max-width: 440px;
@@ -788,4 +668,140 @@ button:hover {
 .delete-confirm-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* =================================
+   17. RESPONSIVIDADE
+================================= */
+
+/* Tablets e telas menores */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 180px;
+  }
+
+  .main-content {
+    padding: 22px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablets pequenos e celulares */
+
+@media (max-width: 700px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .logo {
+    margin-bottom: 18px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 520px) {
+  .main-content {
+    padding: 16px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  #task-form {
+    grid-template-columns: 1fr;
+  }
+
+  #task-form input,
+  #task-form select,
+  #task-form button {
+    width: 100%;
+  }
+
+  #edit-form {
+    width: 100%;
+  }
+
+  #edit-form input,
+  #edit-form select,
+  #edit-form button {
+    width: 100%;
+  }
+
+  .task-card {
+    padding: 14px;
+  }
+
+  .task-card h3 {
+    font-size: 16px;
+  }
+
+  .task-card p {
+    font-size: 13px;
+  }
+
+  .task-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .task-actions button {
+    width: 100%;
+  }
+
+  #task-list {
+    padding: 14px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+
+  .toast-container {
+    top: 12px;
+    right: 12px;
+    width: calc(100% - 24px);
+  }
 }
