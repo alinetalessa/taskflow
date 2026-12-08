@@ -19,7 +19,19 @@ const DATA_FILE = path.join(__dirname, "data.json");
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
 
 // 3. Middlewares
+// 3. Middlewares
 app.use(express.json());
+
+// 4. Rotas das páginas
+app.get("/", (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, "index.html"));
+});
+
+app.get("/tasks", (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, "tasks.html"));
+});
+
+// 5. Arquivos estáticos (CSS, JavaScript, imagens)
 app.use(express.static(PUBLIC_DIR));
 
 // 4. Persistência dos dados
@@ -205,7 +217,6 @@ app.delete("/records/:id", async (req, res) => {
     });
   }
 });
-
 // 11. Tratamento centralizado de erros
 app.use((err, req, res, next) => {
   console.error(err);
