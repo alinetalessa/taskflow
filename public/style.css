@@ -54,17 +54,24 @@ body {
 }
 
 .nav-link {
-  color: #c5c9d8;
+  display: block;
+  color: #666;
   text-decoration: none;
-  padding: 13px;
+  padding: 12px 15px;
   border-radius: 8px;
-  transition: background-color 0.2s, color 0.2s;
+  transition: 0.2s;
+}
+
+.nav-link.active {
+  background-color: #6658d3;
+  color: #fff;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  background-color: #343a59;
+  background-color: #6658d3;
   color: white;
+  font-weight: bold;
 }
 
 /* =================================
@@ -105,6 +112,25 @@ button {
 }
 
 button:hover {
+  background-color: #5143b7;
+}
+
+
+.button-link {
+  display: inline-block;
+  text-decoration: none;
+  border: none;
+  background-color: #6658d3;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button-link:hover {
   background-color: #5143b7;
 }
 
@@ -804,4 +830,119 @@ button:disabled {
     right: 12px;
     width: calc(100% - 24px);
   }
+}
+
+/* ========================================
+   KANBAN COM REGISTROS COMPACTOS
+======================================== */
+
+.kanban-board {
+  gap: 15px;
+}
+
+.kanban-column {
+  min-width: 0;
+  padding: 12px;
+}
+
+.kanban-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kanban-card {
+  padding: 10px 12px;
+  margin: 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.kanban-card h4 {
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+.kanban-card p {
+  font-size: 11px;
+  margin: 3px 0;
+}
+
+.kanban-card .priority-badge {
+  font-size: 10px;
+  padding: 3px 7px;
+}
+
+.empty-kanban {
+  font-size: 12px;
+  color: #888;
+  padding: 8px 0;
+}
+/* ========================================
+   LISTA DE TAREFAS COMPACTA
+======================================== */
+
+.task-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 15px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.task-card h3 {
+  font-size: 14px;
+  margin: 0;
+  min-width: 120px;
+}
+
+.task-card p {
+  font-size: 12px;
+  margin: 0;
+  color: #666;
+}
+
+.task-card .status-badge {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.task-card .task-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.task-card .task-actions button {
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+/* ========================================
+   SEPARAÇÃO KANBAN E LISTA DE TAREFAS
+======================================== */
+
+#kanban-section {
+  margin-bottom: 45px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #e8e6f2;
+}
+
+#kanban-section h2 {
+  margin-bottom: 20px;
+}
+
+.tasks-section > h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+#task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }

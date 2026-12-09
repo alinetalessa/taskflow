@@ -34,6 +34,11 @@ app.get("/tasks", (req, res) => {
 // 5. Arquivos estáticos (CSS, JavaScript, imagens)
 app.use(express.static(PUBLIC_DIR));
 
+app.get("/new-task", (req, res) => {
+  res.sendFile(path.join(__dirname, "../public/new-task.html"));
+});
+
+
 // 4. Persistência dos dados
 async function readRecords() {
   const content = await fs.readFile(DATA_FILE, "utf8");
@@ -53,19 +58,36 @@ async function writeRecords(records) {
 }
 
 // 5. Validação dos registros
-function validateRecord(body) {
-    const {
-        title,
-        priority,
-        category,
-        date,
-        status = "pending"
-    } = body ?? {};
 
+function validateRecord(body) {
+  // 1. Verifica se o corpo recebido é um objeto válido
+  if (
+    body === null ||
+    typeof body !== "object" ||
+    Array.isArray(body)
+  ) {
+    return "Os dados enviados são inválidos.";
+  }
+
+  // 2. Extrai os campos
+  const {
+    title,
+    priority,
+    category,
+    date,
+    status = "pending"
+  } = body;
+
+  // 3. Valida o título
   if (typeof title !== "string" || !title.trim()) {
     return "O título é obrigatório.";
   }
 
+  if (title.trim().length > 100) {
+    return "O título deve ter no máximo 100 caracteres.";
+  }
+
+  // 4. Valida a prioridade
   if (
     !Number.isInteger(priority) ||
     priority < 1 ||
@@ -74,13 +96,16 @@ function validateRecord(body) {
     return "A prioridade deve ser um número entre 1 e 5.";
   }
 
-  if (
-    typeof category !== "string" ||
-    !category.trim()
-  ) {
+  // 5. Valida a categoria
+  if (typeof category !== "string" || !category.trim()) {
     return "A categoria é obrigatória.";
   }
 
+  if (category.trim().length > 50) {
+    return "A categoria deve ter no máximo 50 caracteres.";
+  }
+
+  // 6. Valida a data
   if (
     typeof date !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
@@ -89,20 +114,15 @@ function validateRecord(body) {
   ) {
     return "Informe uma data válida no formato AAAA-MM-DD.";
   }
+
+  // 7. Valida o status
   if (!ALLOWED_STATUSES.includes(status)) {
-        return "Status inválido.";
-   }
+    return "Status inválido.";
+  }
 
   return null;
 }
 
-// 6. Rota de verificação
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    message: "Servidor funcionando!",
-    status: "OK"
-  });
-});
 
 // 7. GET - Listar registros
 app.get("/records", async (req, res) => {
@@ -160,13 +180,13 @@ app.put("/records/:id", async (req, res) => {
   }
 
     const updatedRecord = {
-        id: records[index].id,
-        title: req.body.title.trim(),
-        priority: req.body.priority,
-        category: req.body.category.trim(),
-        date: req.body.date,
-        status: req.body.status ?? records[index].status ?? "pending",
-        createdAt: records[index].createdAt ?? new Date().toISOString()
+      id: records[index].id,
+      title: req.body.title.trim(),
+      priority: req.body.priority,
+      category: req.body.category.trim(),
+      date: req.body.date,
+      status: req.body.status ?? "pending",
+      createdAt: records[index].createdAt ?? new Date().toISOString()
     };
 
   records[index] = updatedRecord;
@@ -231,6 +251,7 @@ app.use((err, req, res, next) => {
     error: "Erro interno do servidor."
   });
 });
+
 
 // 12. Inicialização do servidor
 app.listen(PORT, () => {

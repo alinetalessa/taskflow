@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TaskFlow | Nova tarefa</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+      <h1 class="logo">TaskFlow</h1>
+
+        <nav>
+            <a href="/" class="nav-link">Dashboard</a>
+
+            <a href="/new-task" class="nav-link active">
+                Nova tarefa
+            </a>
+
+            <a href="/tasks" class="nav-link">
+                Minhas tarefas
+            </a>
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h2>Nova tarefa</h2>
+          <p>Preencha os dados para cadastrar uma nova tarefa.</p>
+        </div>
+      </header>
+
+      <!-- FORMULÁRIO -->
+      <section class="form-section">
+
+        <h2>Dados da tarefa</h2>
+
+        <form id="task-form">
+
+          <div class="form-group">
+            <label for="title">Nome da tarefa</label>
+            <input
+              type="text"
+              id="title"
+              maxlength="100"
+              placeholder="Ex.: Estudar JavaScript"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Prioridade</label>
+            <select id="priority" required>
+              <option value="1">1 - Muito baixa</option>
+              <option value="2">2 - Baixa</option>
+              <option value="3" selected>3 - Média</option>
+              <option value="4">4 - Alta</option>
+              <option value="5">5 - Muito alta</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Categoria</label>
+            <input
+              type="text"
+              id="category"
+              maxlength="50"
+              placeholder="Ex.: Estudos"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="date">Data de entrega</label>
+            <input
+              type="date"
+              id="date"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="task-status">Status</label>
+            <select id="task-status">
+              <option value="pending" selected>Pendente</option>
+              <option value="in_progress">Em andamento</option>
+              <option value="completed">Concluída</option>
+            </select>
+          </div>
+
+          <button type="submit">Salvar tarefa</button>
+
+        </form>
+
+        <p id="form-message" role="status"></p>
+
+      </section>
+
+      <a href="/tasks" class="button-link">
+        Voltar para Minhas tarefas
+      </a>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/new-task.js"></script>
+
+</body>
+</html>

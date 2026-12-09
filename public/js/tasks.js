@@ -1,7 +1,6 @@
 
 import {
   getTasks,
-  createTask,
   updateTask,
   deleteTask
 } from "./api.js";
@@ -24,8 +23,6 @@ const closeDeleteModalButton = document.getElementById("close-delete-modal");
 const editModal = document.querySelector("#edit-modal");
 const editForm = document.querySelector("#edit-form");
 
-// Formulário de nova tarefa
-const taskForm = document.querySelector("#task-form");
 
 
 // ========================================
@@ -236,29 +233,6 @@ function updateCategoryOptions() {
 function renderTasks(tasks) {
   const taskList = document.querySelector("#task-list");
 
-  // Indicadores da página de tarefas
-  document.querySelector("#total-tasks").textContent =
-    allTasks.length;
-
-  document.querySelector("#high-priority").textContent =
-    allTasks.filter(task => Number(task.priority) >= 4).length;
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const overdueTasks = allTasks.filter(task => {
-    if (!task.date || task.status === "completed") {
-      return false;
-    }
-
-    const taskDate = new Date(`${task.date}T00:00:00`);
-
-    return !Number.isNaN(taskDate.getTime()) &&
-      taskDate < today;
-  });
-
-  document.querySelector("#overdue-tasks").textContent =
-    overdueTasks.length;
 
   taskList.replaceChildren();
 
@@ -703,44 +677,6 @@ editForm.addEventListener("submit", async event => {
   }
 });
 
-
-// ========================================
-// 12. CRIAR NOVA TAREFA
-// ========================================
-
-taskForm.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const newTask = {
-    title: document.querySelector("#title").value.trim(),
-    priority: Number(
-      document.querySelector("#priority").value
-    ),
-    category: document.querySelector("#category").value.trim(),
-    date: document.querySelector("#date").value,
-    status: document.querySelector("#task-status").value
-  };
-
-  const message = document.querySelector("#form-message");
-
-  try {
-    await createTask(newTask);
-
-    taskForm.reset();
-
-    await loadTasks();
-
-    message.textContent = "";
-
-    showToast(
-      "Tarefa cadastrada com sucesso!",
-      "success"
-    );
-
-  } catch (error) {
-    showToast(error.message, "error");
-  }
-});
 
 
 // ========================================
