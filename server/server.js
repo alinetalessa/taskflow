@@ -20,9 +20,10 @@ const PUBLIC_DIR = path.join(__dirname, "..", "public");
 
 // 3. Middlewares
 // 3. Middlewares
+
 app.use(express.json());
 
-// 4. Rotas das páginas
+// Rotas das páginas
 app.get("/", (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, "index.html"));
 });
@@ -31,13 +32,16 @@ app.get("/tasks", (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, "tasks.html"));
 });
 
-// 5. Arquivos estáticos (CSS, JavaScript, imagens)
-app.use(express.static(PUBLIC_DIR));
-
 app.get("/new-task", (req, res) => {
-  res.sendFile(path.join(__dirname, "../public/new-task.html"));
+  res.sendFile(path.join(PUBLIC_DIR, "new-task.html"));
 });
 
+app.get("/kanban", (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, "kanban.html"));
+});
+
+// Arquivos estáticos
+app.use(express.static(PUBLIC_DIR));
 
 // 4. Persistência dos dados
 async function readRecords() {

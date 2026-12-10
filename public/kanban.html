@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Quadro Kanban</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+      <h1 class="logo">TaskFlow</h1>
+
+            <nav>
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/new-task" class="nav-link">Nova tarefa</a>
+            <a href="/tasks" class="nav-link">Minhas tarefas</a>
+            <a href="/kanban" class="nav-link active">Quadro Kanban</a>
+            </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+      <header class="page-header">
+        <div>
+          <h1>Quadro Kanban</h1>
+          <p>Acompanhe suas tarefas por etapa.</p>
+        </div>
+      </header>
+
+      <!-- QUADRO KANBAN -->
+      <section id="kanban-section">
+
+        <div class="kanban-board">
+
+          <!-- PENDENTE -->
+          <div class="kanban-column">
+            <h3>Pendente</h3>
+            <div
+              id="kanban-pending"
+              class="kanban-tasks"
+            ></div>
+          </div>
+
+          <!-- EM ANDAMENTO -->
+          <div class="kanban-column">
+            <h3>Em andamento</h3>
+            <div
+              id="kanban-in-progress"
+              class="kanban-tasks"
+            ></div>
+          </div>
+
+          <!-- CONCLUÍDA -->
+          <div class="kanban-column">
+            <h3>Concluída</h3>
+            <div
+              id="kanban-completed"
+              class="kanban-tasks"
+            ></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- NOTIFICAÇÕES -->
+      <div
+        id="toast-container"
+        class="toast-container"
+        aria-live="polite"
+      ></div>
+
+    </main>
+  </div>
+
+  <!-- JAVASCRIPT DO KANBAN -->
+  <script type="module" src="js/kanban.js"></script>
+
+</body>
+</html>

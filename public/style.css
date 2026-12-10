@@ -946,3 +946,68 @@ button:disabled {
   flex-direction: column;
   gap: 10px;
 }
+
+/* Cores das colunas do Kanban */
+.kanban-column:nth-child(1) {
+  background-color: #fff3e8;
+  border: 1px solid #f5c99f;
+}
+
+.kanban-column:nth-child(1) h3 {
+  color: #c66a22;
+}
+
+.kanban-column:nth-child(2) {
+  background-color: #eef2ff;
+  border: 1px solid #c7d2fe;
+}
+
+.kanban-column:nth-child(2) h3 {
+  color: #5145b8;
+}
+
+.kanban-column:nth-child(3) {
+  background-color: #eaf8ef;
+  border: 1px solid #b7e4c7;
+}
+
+.kanban-column:nth-child(3) h3 {
+  color: #27834b;
+}
+/* Tags de prioridade do Kanban */
+.priority-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.priority-very-low {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+.priority-low {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.priority-medium {
+  background-color: #fef3c7;
+  color: #a16207;
+}
+
+.priority-high {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.priority-very-high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+/* Identificação de tarefas atrasadas */
+.task-overdue {
+  color: #dc2626 !important;
+  font-weight: bold;
+}
